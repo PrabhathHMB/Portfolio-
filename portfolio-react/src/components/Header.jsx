@@ -1,139 +1,178 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { FiSun, FiMoon, FiMenu, FiX, FiArrowUpRight, FiCode } from 'react-icons/fi';
 import '../styles/header.css';
 
-const Header = () => {
+const Header = ({ theme, toggleTheme }) => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const [scrolled, setScrolled] = useState(false);
+    const [activeSection, setActiveSection] = useState('hero');
+
+    const navLinks = [
+        { name: 'Home', href: '#hero' },
+        { name: 'Services', href: '#intro' },
+        { name: 'About', href: '#about' },
+        { name: 'Projects', href: '#projects' },
+        { name: 'Insights', href: '#blog' },
+        { name: 'Contact', href: '#contact' },
+    ];
+
+    useEffect(() => {
+        const handleScroll = () => {
+            if (window.scrollY > 40) {
+                setScrolled(true);
+            } else {
+                setScrolled(false);
+            }
+
+            // Detect current section
+            const sections = ['hero', 'intro', 'about', 'projects', 'blog', 'contact'];
+            const scrollPosition = window.scrollY + 200;
+
+            for (const section of sections) {
+                const element = document.getElementById(section);
+                if (element) {
+                    const top = element.offsetTop;
+                    const height = element.offsetHeight;
+                    if (scrollPosition >= top && scrollPosition < top + height) {
+                        setActiveSection(section);
+                        break;
+                    }
+                }
+            }
+        };
+
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
 
     const toggleMenu = () => {
         setIsMenuOpen(!isMenuOpen);
     };
 
+    const handleLinkClick = () => {
+        setIsMenuOpen(false);
+    };
+
     return (
-        <motion.header
-            initial={{ y: -100, x: "-50%" }}
-            animate={{ y: 0, x: "-50%" }}
-            transition={{ duration: 0.5 }}
-            // Inline styles for glassmorphism if css isn't enough, but class 'glass' handles it mostly
-            className="glass"
-            style={{
-                position: 'fixed',
-                top: '20px',
-                left: '50%',
-                // transform: 'translateX(-50%)', // Handled by x: "-50%" to avoid conflict with y animation
-                width: '90%',
-                maxWidth: '1200px',
-                zIndex: 1000,
-                backgroundColor: 'rgba(15, 23, 42, 0.6)', // Overriding default header bg
-                borderRadius: '16px',
-                padding: '0.5rem 2rem'
-            }}
-        >
-            <div className="header-container" style={{ margin: 0, width: '100%' }}>
-                <div className="header-content" style={{ justifyContent: 'space-between' }}>
-                    <motion.div
-                        className="logo"
-                        whileHover={{ scale: 1.05 }}
-                        style={{ color: 'var(--primary-color)', fontSize: '1.5rem', fontWeight: 'bold' }}
+        <header className={`navbar-wrapper ${scrolled ? 'scrolled' : ''}`}>
+            <nav className="navbar-container">
+                {/* Brand Logo */}
+                <a href="#hero" className="brand-logo" onClick={handleLinkClick}>
+                    <span className="logo-badge">
+                        <FiCode />
+                    </span>
+                    <span className="logo-text">
+                        Bhanuka<span className="gradient-text">.dev</span>
+                    </span>
+                </a>
+
+                {/* Desktop Navigation */}
+                <ul className="desktop-menu">
+                    {navLinks.map((link) => {
+                        const sectionId = link.href.replace('#', '');
+                        const isActive = activeSection === sectionId;
+                        return (
+                            <li key={link.name}>
+                                <a
+                                    href={link.href}
+                                    className={`nav-item ${isActive ? 'active' : ''}`}
+                                >
+                                    {link.name}
+                                    {isActive && (
+                                        <motion.div
+                                            layoutId="activePill"
+                                            className="nav-active-indicator"
+                                            transition={{ type: 'spring', stiffness: 350, damping: 30 }}
+                                        />
+                                    )}
+                                </a>
+                            </li>
+                        );
+                    })}
+                </ul>
+
+                {/* Header Actions: Theme Switcher & Contact Button */}
+                <div className="header-actions">
+                    <button
+                        type="button"
+                        onClick={toggleTheme}
+                        className="theme-toggle-btn"
+                        aria-label="Toggle theme"
+                        title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
                     >
-                        Bhanuka Prabhath
-                    </motion.div>
+                        <motion.div
+                            key={theme}
+                            initial={{ rotate: -90, scale: 0.5, opacity: 0 }}
+                            animate={{ rotate: 0, scale: 1, opacity: 1 }}
+                            exit={{ rotate: 90, scale: 0.5, opacity: 0 }}
+                            transition={{ duration: 0.25 }}
+                        >
+                            {theme === 'dark' ? <FiSun className="theme-icon sun" /> : <FiMoon className="theme-icon moon" />}
+                        </motion.div>
+                    </button>
 
-                    <nav className="desktop-nav">
-                        {['Home', 'Intro', 'About', 'Projects', 'Blog'].map((item) => (
-                            <a
-                                key={item}
-                                href={`#${item.toLowerCase()}`}
-                                title={item}
-                                className="nav-link"
-                            >
-                                {item}
-                            </a>
-                        ))}
-                    </nav>
+                    <a href="#contact" className="btn btn-primary nav-contact-btn">
+                        <span>Get In Touch</span>
+                        <FiArrowUpRight />
+                    </a>
 
-                    {/* Mobile Menu Button - Redesigned */}
-                    <motion.button
-                        id="menu-btn"
-                        className="menu-btn"
-                        title="Menu"
+                    {/* Mobile Hamburger Button */}
+                    <button
+                        type="button"
+                        className="mobile-menu-trigger"
                         onClick={toggleMenu}
-                        whileHover={{ scale: 1.1, backgroundColor: 'rgba(255,255,255,0.1)' }}
-                        whileTap={{ scale: 0.95 }}
-                        style={{
-                            color: 'var(--text-main)',
-                            background: 'transparent',
-                            border: '1px solid var(--glass-border)',
-                            borderRadius: '50%',
-                            width: '40px',
-                            height: '40px',
-                            cursor: 'pointer'
-                        }}
+                        aria-label="Toggle navigation menu"
                     >
-                        <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={isMenuOpen ? "M6 18L18 6M6 6l12 12" : "M4 6h16M4 12h16M4 18h16"}></path>
-                        </svg>
-                    </motion.button>
-
-                    <motion.a
-                        href="#contact"
-                        className="contact-btn"
-                        title="Contact"
-                        whileHover={{
-                            scale: 1.05,
-                            boxShadow: '0 0 15px var(--primary-color)',
-                            backgroundColor: 'transparent',
-                            color: 'var(--primary-color)'
-                        }}
-                        transition={{ duration: 0.3 }}
-                        style={{
-                            background: 'var(--primary-color)',
-                            color: '#000',
-                            fontWeight: 'bold',
-                            padding: '10px 24px',
-                            borderRadius: '30px',
-                            border: '1px solid var(--primary-color)',
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '8px'
-                        }}
-                    >
-                        <span>Contact</span>
-                        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
-                        </svg>
-                    </motion.a>
+                        {isMenuOpen ? <FiX size={22} /> : <FiMenu size={22} />}
+                    </button>
                 </div>
-            </div>
+            </nav>
 
+            {/* Mobile Drawer Menu */}
             <AnimatePresence>
                 {isMenuOpen && (
                     <motion.div
-                        className="mobile-menu glass"
-                        initial={{ opacity: 0, y: -20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -20 }}
-                        style={{
-                            position: 'absolute',
-                            top: '70px',
-                            left: 0,
-                            width: '100%',
-                            display: 'flex',
-                            flexDirection: 'column',
-                            padding: '1rem'
-                        }}
+                        className="mobile-drawer"
+                        initial={{ opacity: 0, y: -20, scale: 0.98 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -20, scale: 0.98 }}
+                        transition={{ duration: 0.25, ease: 'easeOut' }}
                     >
-                        <ul>
-                            {['Home', 'Intro', 'About', 'Projects', 'Blog', 'Contact'].map((item) => (
-                                <li key={item} style={{ margin: '10px 0' }}>
-                                    <a href={`#${item.toLowerCase()}`} onClick={toggleMenu} style={{ color: 'var(--text-main)', fontSize: '1.1rem' }}>{item}</a>
-                                </li>
+                        <ul className="mobile-nav-list">
+                            {navLinks.map((link, index) => (
+                                <motion.li
+                                    key={link.name}
+                                    initial={{ opacity: 0, x: -15 }}
+                                    animate={{ opacity: 1, x: 0 }}
+                                    transition={{ delay: index * 0.05 }}
+                                >
+                                    <a
+                                        href={link.href}
+                                        onClick={handleLinkClick}
+                                        className={`mobile-nav-link ${activeSection === link.href.replace('#', '') ? 'active' : ''}`}
+                                    >
+                                        {link.name}
+                                    </a>
+                                </motion.li>
                             ))}
                         </ul>
+
+                        <div className="mobile-drawer-footer">
+                            <a
+                                href="#contact"
+                                onClick={handleLinkClick}
+                                className="btn btn-primary"
+                                style={{ width: '100%' }}
+                            >
+                                <span>Let's Talk</span>
+                                <FiArrowUpRight />
+                            </a>
+                        </div>
                     </motion.div>
                 )}
             </AnimatePresence>
-        </motion.header>
+        </header>
     );
 };
 

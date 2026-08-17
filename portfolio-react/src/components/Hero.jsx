@@ -1,121 +1,131 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useTypewriter, Cursor } from 'react-simple-typewriter';
+import { FiArrowRight, FiGithub, FiLinkedin, FiDownload, FiMail } from 'react-icons/fi';
+import { FaReact, FaNodeJs, FaPhp } from 'react-icons/fa';
+import { SiSpringboot, SiMysql, SiPostgresql, SiNextdotjs } from 'react-icons/si';
 import '../styles/hero.css';
 
 const Hero = () => {
+    const [text] = useTypewriter({
+        words: [
+            'Associate Software Engineer',
+            'Full-Stack Developer',
+            'Software Engineer Intern @ Mobios',
+            'React / Next.js & Node.js / PHP Developer',
+            'Dual Degree Undergraduate (B.Sc. & BIT)'
+        ],
+        loop: true,
+        typeSpeed: 60,
+        deleteSpeed: 40,
+        delaySpeed: 2000,
+    });
+
+    const stats = [
+        { count: 'Mobios', label: 'Software Intern' },
+        { count: 'Dual', label: 'Degrees (B.Sc. & BIT)' },
+        { count: '4+', label: 'Industry & Client Projects' },
+        { count: '15+', label: 'Tech Stack Skills' },
+    ];
+
     return (
-        <section id="hero" style={{ position: 'relative', paddingTop: '100px' }}>
-            <div className="heroContainer">
-                <div className="hero-content">
-
+        <section id="hero" className="hero-section">
+            <div className="section-container">
+                <div className="hero-grid">
+                    {/* Hero Left Content */}
                     <motion.div
-                        className="hero-text"
-                        initial={{ opacity: 0, x: -50 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ duration: 0.8 }}
+                        className="hero-left"
+                        initial={{ opacity: 0, y: 30 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.7 }}
                     >
-                        <h1 style={{ color: 'var(--text-main)' }}>Hi, I'm <span style={{ color: 'var(--primary-color)' }}>Bhanuka Prabhath</span></h1>
-                        <h2 className="hero-role" style={{ color: 'var(--secondary-color)', marginBottom: '1rem', marginTop: '0.5rem' }}>Web Developer / Full Stack Developer</h2>
-                        <p className="hero-bio" style={{ fontSize: '1.1rem', maxWidth: '600px', marginBottom: '1.5rem' }}>
-                            A proactive final-year undergraduate pursuing dual degrees (B.Sc. & BIT)
-                            with a unique blend of scientific analysis and technical skill. Passionate
-                            about web development, I have hands-on experience building full-stack
-                            applications using HTML, CSS, JavaScript,PHP,Bootstrap, React, Spring Boot,MongoDB and MySQL. I combine a
-                            strong mathematical foundation with a results-driven mindset to solve
-                            complex problems.
+                        {/* Status Badge */}
+                        <div className="status-pill">
+                            <span className="status-dot"></span>
+                            <span>Software Engineer Intern @ Mobios (Pvt) Ltd</span>
+                        </div>
 
+                        {/* Title & Typewriter */}
+                        <h1 className="hero-heading">
+                            Hi, I'm <span className="gradient-text">Bhanuka Prabhath</span>
+                        </h1>
 
+                        <div className="typewriter-container">
+                            <span className="typewriter-text">{text}</span>
+                            <Cursor cursorColor="var(--primary)" cursorStyle="|" />
+                        </div>
+
+                        {/* Bio */}
+                        <p className="hero-description">
+                            Associate Software Engineer &amp; Full-Stack Developer with hands-on experience in production software engineering at <strong>Mobios (Pvt) Ltd</strong>. Contributing to real-world healthcare platforms (<strong>Medica</strong>), e-commerce (<strong>MasterChef SL, BtoB.lk</strong>), and enterprise solution suites (<strong>LRH Hospital</strong>) using React, Next.js, Node.js, PHP, SQL Server, and MySQL. Dual-degree candidate (B.Sc. at UOK &amp; BIT at UCSC).
                         </p>
 
-                        <p className="hero-subtitle" style={{ fontStyle: 'italic', marginBottom: '2rem', color: 'var(--text-secondary)' }}>
-                            Seeking a Web Development Internship to contribute to building high-quality, responsive web applications.
-                        </p>
+                        {/* Action Buttons */}
+                        <div className="hero-cta-group">
+                            <a href="#contact" className="btn btn-primary">
+                                <span>Get In Touch</span>
+                                <FiArrowRight />
+                            </a>
+                            <a href="#projects" className="btn btn-secondary">
+                                <span>Explore Projects</span>
+                            </a>
+                            <a
+                                href="https://github.com/PrabhathHMB"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hero-icon-link"
+                                aria-label="GitHub Profile"
+                                title="GitHub Profile"
+                            >
+                                <FiGithub size={20} />
+                            </a>
+                            <a
+                                href="https://www.linkedin.com/in/bhanuka-prabhath"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hero-icon-link"
+                                aria-label="LinkedIn Profile"
+                                title="LinkedIn Profile"
+                            >
+                                <FiLinkedin size={20} />
+                            </a>
+                        </div>
 
-                        <motion.div
-                            className="hero-buttons"
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.5, duration: 0.5 }}
-                        >
-                            <a href="#contact" className="btn-primary" title="Let's get in touch"
-                                style={{
-                                    background: 'linear-gradient(90deg, var(--primary-color), var(--secondary-color))',
-                                    border: 'none',
-                                    color: '#000',
-                                    fontWeight: 'bold',
-                                    padding: '12px 30px',
-                                    borderRadius: '30px'
-                                }}>
-                                Get In Touch
-                            </a>
-                            <a href="#projects" className="btn-secondary" title="See my projects"
-                                style={{
-                                    background: 'transparent',
-                                    border: '2px solid var(--primary-color)',
-                                    color: 'var(--primary-color)',
-                                    padding: '10px 28px',
-                                    borderRadius: '30px',
-                                    marginLeft: '15px'
-                                }}>
-                                View Projects
-                            </a>
-                        </motion.div>
+                        {/* Quick Stats Strip */}
+                        <div className="hero-stats-strip">
+                            {stats.map((stat, idx) => (
+                                <div key={idx} className="stat-item">
+                                    <span className="stat-number">{stat.count}</span>
+                                    <span className="stat-label">{stat.label}</span>
+                                </div>
+                            ))}
+                        </div>
                     </motion.div>
 
-                    {/* New Image Container with floating animation */}
+                    {/* Hero Right Visual */}
                     <motion.div
-                        className="hero-image"
-                        initial={{ opacity: 0, scale: 0.8 }}
+                        className="hero-right"
+                        initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.8 }}
+                        transition={{ duration: 0.8, delay: 0.2 }}
                     >
-                        <div className="image-container" style={{ position: 'relative' }}>
-                            <motion.div
-                                className="profile-image glass"
-                                animate={{ y: [0, -20, 0] }}
-                                transition={{
-                                    duration: 4,
-                                    repeat: Infinity,
-                                    ease: "easeInOut"
-                                }}
-                                style={{
-                                    padding: '10px',
-                                    borderRadius: '50%',
-                                    overflow: 'hidden',
-                                    width: '350px',
-                                    height: '350px',
-                                    border: '2px solid var(--glass-border)'
-                                }}
-                            >
-                                <img src="/assets/pic.jpg" alt="bhanuka prabhath" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }} />
-                            </motion.div>
+                        <div className="hero-image-wrapper">
+                            {/* Decorative Aura */}
+                            <div className="image-aura"></div>
+                            <div className="image-aura-cyan"></div>
 
-                            {/* Decorative Elements */}
-                            <div className="glow-effect" style={{
-                                position: 'absolute',
-                                top: '50%',
-                                left: '50%',
-                                transform: 'translate(-50%, -50%)',
-                                width: '120%',
-                                height: '120%',
-                                background: 'radial-gradient(circle, rgba(0,242,254,0.2) 0%, rgba(0,0,0,0) 70%)',
-                                zIndex: -1
-                            }}></div>
+                            {/* Main Avatar Container */}
+                            <div className="avatar-frame glass-card">
+                                <img
+                                    src="/assets/profile_suit.png"
+                                    alt="Bhanuka Prabhath"
+                                    className="hero-avatar-img"
+                                    loading="eager"
+                                />
+                            </div>
                         </div>
                     </motion.div>
                 </div>
-            </div>
-
-            {/* Background Pattern Enhancement */}
-            <div className="background-pattern" style={{ opacity: 0.1, pointerEvents: 'none' }}>
-                <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
-                    <defs>
-                        <pattern id="pattern" x="0" y="0" width="40" height="40" patternUnits="userSpaceOnUse">
-                            <circle cx="1" cy="1" r="1" fill="rgba(255,255,255,0.5)" />
-                        </pattern>
-                    </defs>
-                    <rect x="0" y="0" width="100%" height="100%" fill="url(#pattern)" />
-                </svg>
             </div>
         </section>
     );
