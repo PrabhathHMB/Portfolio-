@@ -8,38 +8,38 @@ const Intro = () => {
         {
             icon: <FiLayout />,
             title: 'Frontend Engineering',
-            desc: 'Designing pixel-perfect, responsive interfaces using React, JavaScript, modern CSS, Bootstrap, and Framer Motion.',
-            skills: ['React', 'JavaScript', 'HTML5/CSS3', 'Tailwind', 'Bootstrap']
+            desc: 'Building responsive, accessible interfaces and dashboards with React, Next.js, JavaScript, HTML5, CSS3, and Bootstrap.',
+            skills: ['React', 'Next.js', 'JavaScript', 'HTML5/CSS3', 'Bootstrap']
         },
         {
             icon: <FiServer />,
-            title: 'Backend & APIs',
-            desc: 'Developing secure, scalable server-side architectures and RESTful microservices with Spring Boot and PHP.',
-            skills: ['Spring Boot', 'Java', 'PHP', 'REST APIs', 'JWT Auth']
+            title: 'Backend & Microservices',
+            desc: 'Developing scalable backend services, RESTful APIs, and asynchronous messaging with Node.js, NestJS, Express.js, PHP, and RabbitMQ.',
+            skills: ['Node.js', 'NestJS', 'Express.js', 'PHP', 'RabbitMQ']
         },
         {
             icon: <FiDatabase />,
-            title: 'Database Architecture',
-            desc: 'Designing normalized relational schemas and NoSQL collections with efficient query optimization and data integrity.',
-            skills: ['MySQL', 'MongoDB', 'Oracle DB', 'SQL Server']
-        },
-        {
-            icon: <FiMonitor />,
-            title: 'Desktop Software',
-            desc: 'Engineering robust Windows desktop management systems with user authorization and automated reporting modules.',
-            skills: ['C#', '.NET Framework', 'Windows Forms', 'Reporting']
+            title: 'Databases & Object Storage',
+            desc: 'Managing schemas, stored procedures, migrations, and query optimization across relational, NoSQL, and object storage systems.',
+            skills: ['PostgreSQL', 'SQL Server', 'MySQL', 'MongoDB', 'MinIO']
         },
         {
             icon: <FiCpu />,
-            title: 'OOP & System Design',
-            desc: 'Applying solid Object-Oriented principles, algorithmic efficiency, and clean code patterns for maintainable software.',
-            skills: ['Java OOP', 'C / C++', 'Data Structures', 'Algorithms']
+            title: 'Auth & API Architecture',
+            desc: 'Implementing JWT authentication, JWKS token verification, RBAC, social OAuth flows, and OpenAPI-documented services.',
+            skills: ['JWT & JWKS', 'REST APIs', 'Microservices', 'OpenAPI', 'RBAC']
+        },
+        {
+            icon: <FiMonitor />,
+            title: 'Enterprise & Web Platforms',
+            desc: 'Contributing to production healthcare, B2B, and media platforms as well as Java, Spring Boot, and .NET applications.',
+            skills: ['Spring Boot', '.NET / C#', 'Java', 'Stored Procedures', 'Maintenance']
         },
         {
             icon: <FiGitBranch />,
-            title: 'DevOps & Tooling',
-            desc: 'Leveraging modern version control, automated build processes, Docker containerization, and agile sprint collaboration.',
-            skills: ['Git & GitHub', 'Docker', 'Postman', 'Figma', 'PowerBI']
+            title: 'Testing & DevOps Tooling',
+            desc: 'Ensuring reliability with automated Jest tests, Postman API verification, Dockerized environments, and Git/GitHub workflows.',
+            skills: ['Docker', 'Jest', 'Postman', 'Git & GitHub', 'DBeaver']
         }
     ];
 

@@ -23,7 +23,7 @@ const Footer = () => {
                             </span>
                         </a>
                         <p className="footer-bio-text">
-                            Final-year undergraduate pursuing B.Sc. (University of Kelaniya) &amp; BIT (UCSC). Passionate about crafting responsive full-stack applications with clean code and modern aesthetics.
+                            Trainee Software Engineer at Mobios (Pvt) Ltd with 10 months of industry experience, pursuing B.Sc. (University of Kelaniya) &amp; BIT (UCSC). Building scalable full-stack applications and backend microservices.
                         </p>
                         <div className="footer-social-icons">
                             <a
@@ -73,12 +73,12 @@ const Footer = () => {
                     <div className="footer-links-col">
                         <h4 className="footer-col-title">Key Expertise</h4>
                         <ul className="footer-nav-list">
-                            <li><span>Full-Stack Web Dev</span></li>
-                            <li><span>React &amp; Spring Boot</span></li>
-                            <li><span>PHP &amp; MySQL Systems</span></li>
-                            <li><span>.NET Desktop Software</span></li>
-                            <li><span>RESTful API Design</span></li>
-                            <li><span>Database Architecture</span></li>
+                            <li><span>Full-Stack Web Development</span></li>
+                            <li><span>React &amp; Next.js</span></li>
+                            <li><span>Node.js, NestJS &amp; PHP</span></li>
+                            <li><span>Microservices &amp; RabbitMQ</span></li>
+                            <li><span>PostgreSQL &amp; SQL Server</span></li>
+                            <li><span>Docker, Jest &amp; REST APIs</span></li>
                         </ul>
                     </div>
 

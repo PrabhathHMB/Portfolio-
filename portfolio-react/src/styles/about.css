@@ -290,6 +290,30 @@
   gap: 0.4rem;
 }
 
+.work-highlights-list {
+  margin-top: 1rem;
+  padding-left: 1.25rem;
+  color: var(--text-muted);
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 0.55rem 1.5rem;
+}
+
+.work-highlights-list li {
+  line-height: 1.55;
+  font-size: 0.93rem;
+}
+
+.additional-exp-card {
+  padding: 1.5rem 2rem;
+  opacity: 0.95;
+}
+
+.status-pill-small.secondary-pill {
+  color: var(--primary);
+  background: var(--primary-light);
+}
+
 /* Responsive */
 @media (max-width: 868px) {
   .about-bio-card {
@@ -300,5 +324,9 @@
 
   .education-card {
     padding: 1.5rem;
+  }
+
+  .work-highlights-list {
+    grid-template-columns: 1fr;
   }
 }

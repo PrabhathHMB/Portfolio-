@@ -1,31 +1,33 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { useTypewriter, Cursor } from 'react-simple-typewriter';
 import { FiArrowRight, FiGithub, FiLinkedin, FiDownload, FiMail } from 'react-icons/fi';
-import { FaReact, FaNodeJs, FaPhp } from 'react-icons/fa';
-import { SiSpringboot, SiMysql, SiPostgresql, SiNextdotjs } from 'react-icons/si';
+import CvModal from './CvModal';
 import '../styles/hero.css';
 
 const Hero = () => {
+    const [isCvOpen, setIsCvOpen] = useState(false);
+
     const [text] = useTypewriter({
         words: [
-            'Associate Software Engineer',
-            'Full-Stack Developer',
-            'Software Engineer Intern @ Mobios',
-            'React / Next.js & Node.js / PHP Developer',
-            'Dual Degree Undergraduate (B.Sc. & BIT)'
+            'Trainee Software Engineer | Full-Stack Developer',
+            'Full-Stack Developer | Backend Microservices | API Development',
+            'React, Next.js, Node.js & NestJS Engineer',
+            'PostgreSQL, SQL Server & RabbitMQ Developer'
         ],
         loop: true,
-        typeSpeed: 60,
-        deleteSpeed: 40,
+        typeSpeed: 55,
+        deleteSpeed: 35,
         delaySpeed: 2000,
     });
 
-    const stats = [
-        { count: 'Mobios', label: 'Software Intern' },
-        { count: 'Dual', label: 'Degrees (B.Sc. & BIT)' },
-        { count: '4+', label: 'Industry & Client Projects' },
-        { count: '15+', label: 'Tech Stack Skills' },
+    const coreTechs = ['React', 'Next.js', 'NestJS', 'Node.js', 'PostgreSQL', 'Docker'];
+
+    const highlights = [
+        { count: '10 Months', label: 'Industry Experience' },
+        { count: 'Full-Stack', label: 'Web Development' },
+        { count: 'Backend', label: 'Microservices' },
+        { count: 'REST API', label: 'Development' },
     ];
 
     return (
@@ -42,12 +44,12 @@ const Hero = () => {
                         {/* Status Badge */}
                         <div className="status-pill">
                             <span className="status-dot"></span>
-                            <span>Software Engineer Intern @ Mobios (Pvt) Ltd</span>
+                            <span>10 Months Industry Experience</span>
                         </div>
 
                         {/* Title & Typewriter */}
                         <h1 className="hero-heading">
-                            Hi, I'm <span className="gradient-text">Bhanuka Prabhath</span>
+                            Hi, I&apos;m <span className="gradient-text">Bhanuka Prabhath.</span>
                         </h1>
 
                         <div className="typewriter-container">
@@ -57,17 +59,35 @@ const Hero = () => {
 
                         {/* Bio */}
                         <p className="hero-description">
-                            Associate Software Engineer &amp; Full-Stack Developer with hands-on experience in production software engineering at <strong>Mobios (Pvt) Ltd</strong>. Contributing to real-world healthcare platforms (<strong>Medica</strong>), e-commerce (<strong>MasterChef SL, BtoB.lk</strong>), and enterprise solution suites (<strong>LRH Hospital</strong>) using React, Next.js, Node.js, PHP, SQL Server, and MySQL. Dual-degree candidate (B.Sc. at UOK &amp; BIT at UCSC).
+                            I am a passionate software engineer with <strong>10 months of industry experience</strong> at <strong>Mobios (Pvt) Ltd</strong>, working on full-stack applications, backend microservices, REST APIs, authentication systems, and database-driven applications. I enjoy developing scalable software solutions, solving real-world engineering problems, and building modern web applications.
                         </p>
+
+                        {/* Core Stack Pills */}
+                        <div className="hero-tech-pills" aria-label="Core Technologies">
+                            {coreTechs.map((tech) => (
+                                <span key={tech} className="hero-tech-pill">
+                                    {tech}
+                                </span>
+                            ))}
+                        </div>
 
                         {/* Action Buttons */}
                         <div className="hero-cta-group">
-                            <a href="#contact" className="btn btn-primary">
-                                <span>Get In Touch</span>
+                            <a href="#projects" className="btn btn-primary">
+                                <span>View My Projects</span>
                                 <FiArrowRight />
                             </a>
-                            <a href="#projects" className="btn btn-secondary">
-                                <span>Explore Projects</span>
+                            <button
+                                type="button"
+                                className="btn btn-secondary"
+                                onClick={() => setIsCvOpen(true)}
+                            >
+                                <FiDownload />
+                                <span>Download CV</span>
+                            </button>
+                            <a href="#contact" className="btn btn-outline">
+                                <FiMail />
+                                <span>Contact Me</span>
                             </a>
                             <a
                                 href="https://github.com/PrabhathHMB"
@@ -91,12 +111,12 @@ const Hero = () => {
                             </a>
                         </div>
 
-                        {/* Quick Stats Strip */}
+                        {/* Quick Highlights Strip */}
                         <div className="hero-stats-strip">
-                            {stats.map((stat, idx) => (
+                            {highlights.map((item, idx) => (
                                 <div key={idx} className="stat-item">
-                                    <span className="stat-number">{stat.count}</span>
-                                    <span className="stat-label">{stat.label}</span>
+                                    <span className="stat-number">{item.count}</span>
+                                    <span className="stat-label">{item.label}</span>
                                 </div>
                             ))}
                         </div>
@@ -127,6 +147,7 @@ const Hero = () => {
                     </motion.div>
                 </div>
             </div>
+            <CvModal isOpen={isCvOpen} onClose={() => setIsCvOpen(false)} />
         </section>
     );
 };
