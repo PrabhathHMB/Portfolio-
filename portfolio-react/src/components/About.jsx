@@ -11,7 +11,7 @@ import {
     SiNodedotjs, SiSupabase, SiNestjs, SiRabbitmq, SiJest
 } from 'react-icons/si';
 import { TbBrandCSharp } from 'react-icons/tb';
-import { FiCalendar, FiCheckCircle, FiLayers, FiShield } from 'react-icons/fi';
+import { FiCalendar, FiCheckCircle, FiLayers, FiShield, FiTrendingUp, FiTerminal } from 'react-icons/fi';
 import '../styles/about.css';
 
 const About = () => {
@@ -20,16 +20,32 @@ const About = () => {
 
     const skillCategories = [
         { id: 'all', label: 'All Technologies' },
+        { id: 'frontend', label: 'Frontend' },
+        { id: 'backend', label: 'Backend' },
         { id: 'languages', label: 'Programming Languages' },
-        { id: 'frontend', label: 'Frontend Development' },
-        { id: 'backend', label: 'Backend Development' },
         { id: 'database', label: 'Databases & Storage' },
-        { id: 'architecture', label: 'Backend Architecture' },
-        { id: 'testing', label: 'Testing' },
-        { id: 'tools', label: 'Development Tools' },
+        { id: 'auth', label: 'Authentication & APIs' },
+        { id: 'messaging-testing', label: 'Messaging & Testing' },
+        { id: 'devops-tools', label: 'DevOps & Development Tools' },
     ];
 
     const skillsList = [
+        // Frontend
+        { name: 'HTML5', category: 'frontend', group: 'Frontend', icon: <FaHtml5 /> },
+        { name: 'CSS3', category: 'frontend', group: 'Frontend', icon: <FaCss3Alt /> },
+        { name: 'JavaScript', category: 'frontend', group: 'Frontend', icon: <FaJs /> },
+        { name: 'React.js', category: 'frontend', group: 'Frontend', icon: <FaReact /> },
+        { name: 'Next.js', category: 'frontend', group: 'Frontend', icon: <SiNextdotjs /> },
+        { name: 'Bootstrap', category: 'frontend', group: 'Frontend', icon: <FaBootstrap /> },
+
+        // Backend
+        { name: 'Node.js', category: 'backend', group: 'Backend', icon: <SiNodedotjs /> },
+        { name: 'NestJS', category: 'backend', group: 'Backend', icon: <SiNestjs /> },
+        { name: 'Express.js', category: 'backend', group: 'Backend', icon: <SiExpress /> },
+        { name: 'PHP', category: 'backend', group: 'Backend', icon: <FaPhp /> },
+        { name: 'Spring Boot', category: 'backend', group: 'Backend', icon: <SiSpringboot /> },
+        { name: '.NET', category: 'backend', group: 'Backend', icon: <SiDotnet /> },
+
         // Programming Languages
         { name: 'JavaScript', category: 'languages', group: 'Programming Languages', icon: <FaJs /> },
         { name: 'PHP', category: 'languages', group: 'Programming Languages', icon: <FaPhp /> },
@@ -37,21 +53,6 @@ const About = () => {
         { name: 'Python', category: 'languages', group: 'Programming Languages', icon: <FaPython /> },
         { name: 'C#', category: 'languages', group: 'Programming Languages', icon: <TbBrandCSharp /> },
         { name: 'SQL', category: 'languages', group: 'Programming Languages', icon: <FaDatabase /> },
-
-        // Frontend Development
-        { name: 'React', category: 'frontend', group: 'Frontend Development', icon: <FaReact /> },
-        { name: 'Next.js', category: 'frontend', group: 'Frontend Development', icon: <SiNextdotjs /> },
-        { name: 'HTML5', category: 'frontend', group: 'Frontend Development', icon: <FaHtml5 /> },
-        { name: 'CSS3', category: 'frontend', group: 'Frontend Development', icon: <FaCss3Alt /> },
-        { name: 'Bootstrap', category: 'frontend', group: 'Frontend Development', icon: <FaBootstrap /> },
-
-        // Backend Development
-        { name: 'Node.js', category: 'backend', group: 'Backend Development', icon: <SiNodedotjs /> },
-        { name: 'NestJS', category: 'backend', group: 'Backend Development', icon: <SiNestjs /> },
-        { name: 'Express.js', category: 'backend', group: 'Backend Development', icon: <SiExpress /> },
-        { name: 'PHP (Backend)', category: 'backend', group: 'Backend Development', icon: <FaPhp /> },
-        { name: 'Spring Boot', category: 'backend', group: 'Backend Development', icon: <SiSpringboot /> },
-        { name: '.NET', category: 'backend', group: 'Backend Development', icon: <SiDotnet /> },
 
         // Databases & Storage
         { name: 'PostgreSQL', category: 'database', group: 'Databases & Storage', icon: <SiPostgresql /> },
@@ -62,27 +63,28 @@ const About = () => {
         { name: 'Supabase', category: 'database', group: 'Databases & Storage', icon: <SiSupabase /> },
         { name: 'MinIO', category: 'database', group: 'Databases & Storage', icon: <FaServer /> },
 
-        // Backend Architecture
-        { name: 'REST APIs', category: 'architecture', group: 'Backend Architecture', icon: <FiLayers /> },
-        { name: 'Microservices', category: 'architecture', group: 'Backend Architecture', icon: <FaServer /> },
-        { name: 'RabbitMQ', category: 'architecture', group: 'Backend Architecture', icon: <SiRabbitmq /> },
-        { name: 'JWT', category: 'architecture', group: 'Backend Architecture', icon: <FaKey /> },
-        { name: 'JWKS', category: 'architecture', group: 'Backend Architecture', icon: <FiShield /> },
-        { name: 'OpenAPI', category: 'architecture', group: 'Backend Architecture', icon: <FaCode /> },
+        // Authentication & APIs
+        { name: 'REST APIs', category: 'auth', group: 'Authentication & APIs', icon: <FiLayers /> },
+        { name: 'JWT', category: 'auth', group: 'Authentication & APIs', icon: <FaKey /> },
+        { name: 'JWKS', category: 'auth', group: 'Authentication & APIs', icon: <FiShield /> },
+        { name: 'Authentication & Authorization', category: 'auth', group: 'Authentication & APIs', icon: <FiShield /> },
+        { name: 'OpenAPI', category: 'auth', group: 'Authentication & APIs', icon: <FaCode /> },
 
-        // Testing
-        { name: 'Postman', category: 'testing', group: 'Testing', icon: <SiPostman /> },
-        { name: 'Jest', category: 'testing', group: 'Testing', icon: <SiJest /> },
+        // Messaging & Testing
+        { name: 'RabbitMQ', category: 'messaging-testing', group: 'Messaging & Testing', icon: <SiRabbitmq /> },
+        { name: 'Jest', category: 'messaging-testing', group: 'Messaging & Testing', icon: <SiJest /> },
+        { name: 'Postman', category: 'messaging-testing', group: 'Messaging & Testing', icon: <SiPostman /> },
 
-        // Development Tools
-        { name: 'Git', category: 'tools', group: 'Development Tools', icon: <FaGitAlt /> },
-        { name: 'GitHub', category: 'tools', group: 'Development Tools', icon: <FaGithub /> },
-        { name: 'Docker', category: 'tools', group: 'Development Tools', icon: <FaDocker /> },
-        { name: 'Visual Studio', category: 'tools', group: 'Development Tools', icon: <FaCode /> },
-        { name: 'VS Code', category: 'tools', group: 'Development Tools', icon: <FaCode /> },
-        { name: 'Figma', category: 'tools', group: 'Development Tools', icon: <FaFigma /> },
-        { name: 'DBeaver', category: 'tools', group: 'Development Tools', icon: <FaDatabase /> },
-        { name: 'XAMPP', category: 'tools', group: 'Development Tools', icon: <FaTools /> },
+        // DevOps & Development Tools
+        { name: 'Docker', category: 'devops-tools', group: 'DevOps & Development Tools', icon: <FaDocker /> },
+        { name: 'Docker Compose', category: 'devops-tools', group: 'DevOps & Development Tools', icon: <FaDocker /> },
+        { name: 'Docker Desktop', category: 'devops-tools', group: 'DevOps & Development Tools', icon: <FaDocker /> },
+        { name: 'WSL2', category: 'devops-tools', group: 'DevOps & Development Tools', icon: <FiTerminal /> },
+        { name: 'Git', category: 'devops-tools', group: 'DevOps & Development Tools', icon: <FaGitAlt /> },
+        { name: 'GitHub', category: 'devops-tools', group: 'DevOps & Development Tools', icon: <FaGithub /> },
+        { name: 'VS Code', category: 'devops-tools', group: 'DevOps & Development Tools', icon: <FaCode /> },
+        { name: 'Visual Studio', category: 'devops-tools', group: 'DevOps & Development Tools', icon: <FaCode /> },
+        { name: 'DBeaver', category: 'devops-tools', group: 'DevOps & Development Tools', icon: <FaDatabase /> },
     ];
 
     const filteredSkills = skillCategory === 'all'
@@ -94,29 +96,48 @@ const About = () => {
             role: 'Trainee Software Engineer',
             company: 'Mobios (Pvt) Ltd',
             location: 'Sri Lanka',
-            period: '2026 – Present',
-            status: '10 Months Industry Experience',
+            period: 'September 2026 – Present',
+            status: 'Current Role',
+            progressionNote: 'Promoted from Software Engineer Intern',
             isPrimary: true,
+            isProgression: true,
             highlights: [
-                'Full-stack web application development and maintenance.',
+                'Developing and maintaining backend microservices using NestJS.',
+                'Building RESTful APIs and implementing backend business logic.',
+                'Working with PostgreSQL and relational database design.',
+                'Implementing JWT-based authentication and authorization.',
+                'Working with JWKS-based token validation and security mechanisms.',
+                'Implementing user management and profile management functionalities.',
+                'Developing account lifecycle workflows, including deactivation and reactivation.',
+                'Working with RabbitMQ for asynchronous communication between microservices.',
+                'Integrating MinIO object storage for profile-picture management.',
+                'Implementing image validation and image-processing workflows.',
+                'Using Docker and Docker Compose for containerized development environments.',
+                'Working with Docker images, containers, volumes, networking, and multi-container applications.',
+                'Using Docker Desktop and WSL2.',
+                'Writing automated tests using Jest.',
+                'Testing REST APIs using Postman.',
+                'Working with Git and GitHub for version control.',
+                'Debugging, troubleshooting, and maintaining existing applications.'
+            ]
+        },
+        {
+            role: 'Software Engineer Intern',
+            company: 'Mobios (Pvt) Ltd',
+            location: 'Sri Lanka',
+            period: '10 March 2026 – 10 September 2026',
+            status: '6 Months Internship',
+            isPrimary: true,
+            isProgression: true,
+            highlights: [
+                'Full-stack web application development.',
                 'Frontend development using React and Next.js.',
-                'Backend development using Node.js, NestJS, and PHP.',
-                'RESTful API development and integration.',
-                'JWT-based authentication and authorization.',
-                'JWKS-based token verification.',
-                'Backend microservice development.',
-                'PostgreSQL database management.',
-                'Microsoft SQL Server and stored procedure modifications.',
-                'MySQL and MongoDB database operations.',
-                'RabbitMQ-based asynchronous communication.',
-                'Docker-based development environments.',
-                'MinIO object storage integration.',
-                'Secure profile-picture upload implementation.',
-                'API testing using Postman.',
-                'Automated testing using Jest.',
-                'Git and GitHub version control.',
-                'Debugging and troubleshooting production applications.',
-                'Implementing feature enhancements while maintaining existing application functionality.'
+                'Backend development using Node.js and PHP.',
+                'REST API integration and implementation.',
+                'Database operations using Microsoft SQL Server, MySQL, and MongoDB.',
+                'SQL query and stored procedure modifications.',
+                'UI improvements, bug fixing, and application maintenance.',
+                'Working with existing production application codebases.'
             ]
         },
         {
@@ -126,6 +147,7 @@ const About = () => {
             period: '2022 – 2023',
             status: 'Additional Experience',
             isPrimary: false,
+            isProgression: false,
             highlights: [
                 'Maintained data accuracy and integrity.',
                 'Supported system operations.',
@@ -183,7 +205,17 @@ const About = () => {
                         About <span className="gradient-text">Me</span>
                     </h2>
                     <p className="section-subtitle">
-                        I am a Trainee Software Engineer at Mobios (Pvt) Ltd with 10 months of industry experience in professional software development across frontend development, backend engineering, REST APIs, microservice architecture, database management, authentication, API testing, and production application maintenance.
+                        I am a Trainee Software Engineer and Full-Stack Developer with hands-on industry experience in developing web applications and backend microservices. I enjoy building scalable backend systems, developing responsive user interfaces, designing REST APIs, and working with modern technologies.
+                    </p>
+                </div>
+
+                {/* About Summary Narrative */}
+                <div className="about-narrative-card glass-card">
+                    <p>
+                        My experience includes React, Next.js, Node.js, NestJS, PHP, PostgreSQL, Microsoft SQL Server, RabbitMQ, JWT authentication, and Docker-based development environments.
+                    </p>
+                    <p>
+                        I continuously improve my technical knowledge through real-world development experience and personal projects, with a strong interest in backend engineering, microservices architecture, and software development.
                     </p>
                 </div>
 
@@ -193,7 +225,7 @@ const About = () => {
                         <span className="bio-emoji">💼</span>
                         <div>
                             <h4>Mobios (Pvt) Ltd</h4>
-                            <p>Trainee Software Engineer • 10 Months Industry Experience</p>
+                            <p>Trainee Software Engineer (Sept 2026 – Present) • Intern (Mar – Sept 2026)</p>
                         </div>
                     </div>
                     <div className="bio-highlight-item">
@@ -243,12 +275,18 @@ const About = () => {
                             transition={{ duration: 0.3 }}
                             className="tab-panel"
                         >
-                            <div className="education-timeline">
+                            <div className="education-timeline experience-timeline">
                                 {workExperience.map((exp, idx) => (
                                     <div
                                         key={idx}
-                                        className={`education-card glass-card ${!exp.isPrimary ? 'additional-exp-card' : ''}`}
+                                        className={`education-card glass-card ${!exp.isPrimary ? 'additional-exp-card' : ''} ${exp.isProgression ? 'progression-card' : ''}`}
                                     >
+                                        {exp.progressionNote && (
+                                            <div className="progression-banner">
+                                                <FiTrendingUp size={14} />
+                                                <span>{exp.progressionNote}</span>
+                                            </div>
+                                        )}
                                         <div className="education-card-header">
                                             <div>
                                                 <h3 className="education-degree-title">{exp.role}</h3>

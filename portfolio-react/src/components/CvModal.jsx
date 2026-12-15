@@ -50,7 +50,7 @@ const CvModal = ({ isOpen, onClose }) => {
                             {/* Header */}
                             <header className="cv-doc-header">
                                 <h1>Bhanuka Prabhath</h1>
-                                <p className="cv-doc-role">Trainee Software Engineer | Full-Stack Developer | Backend Microservices</p>
+                                <p className="cv-doc-role">Trainee Software Engineer | Full-Stack Developer</p>
                                 <div className="cv-doc-contacts">
                                     <span><FiPhone /> 076 498 2653</span>
                                     <span><FiMail /> bhanukaprabhath28@gmail.com</span>
@@ -64,7 +64,7 @@ const CvModal = ({ isOpen, onClose }) => {
                             <section className="cv-doc-section">
                                 <h2>Professional Summary</h2>
                                 <p>
-                                    Trainee Software Engineer with 10 months of industry experience at Mobios (Pvt) Ltd, specializing in full-stack web development, backend microservices, REST API development, authentication, and database management. Experienced in building and maintaining production applications using React, Next.js, Node.js, NestJS, PHP, PostgreSQL, Microsoft SQL Server, MySQL, and MongoDB, with hands-on experience in JWT/JWKS authentication, RabbitMQ, Docker, MinIO, and automated testing.
+                                    Trainee Software Engineer and Full-Stack Developer with hands-on industry experience at Mobios (Pvt) Ltd in developing web applications and backend microservices. Experienced with React, Next.js, Node.js, NestJS, PHP, PostgreSQL, Microsoft SQL Server, RabbitMQ, JWT/JWKS authentication, MinIO object storage, automated Jest testing, and Docker-based development environments.
                                 </p>
                             </section>
 
@@ -74,15 +74,27 @@ const CvModal = ({ isOpen, onClose }) => {
                                 <div className="cv-entry">
                                     <div className="cv-entry-head">
                                         <strong>Trainee Software Engineer — Mobios (Pvt) Ltd</strong>
-                                        <span>Sri Lanka | 2026 – Present (10 Months)</span>
+                                        <span>Sri Lanka | September 2026 – Present</span>
                                     </div>
                                     <ul>
-                                        <li>Full-stack web application development and maintenance using React, Next.js, Node.js, NestJS, and PHP.</li>
-                                        <li>RESTful API development, integration, JWT authentication/authorization, and JWKS-based token verification.</li>
-                                        <li>Backend microservice development with RabbitMQ-based asynchronous communication and MinIO object storage (secure profile-picture upload).</li>
-                                        <li>PostgreSQL database management, Microsoft SQL Server stored procedure modifications, and MySQL/MongoDB database operations.</li>
-                                        <li>API testing using Postman, automated testing using Jest, Docker-based development environments, and Git/GitHub version control.</li>
-                                        <li>Debugging, troubleshooting production applications, and implementing feature enhancements while maintaining existing functionality.</li>
+                                        <li>Developing and maintaining backend microservices using NestJS, building RESTful APIs, and implementing backend business logic.</li>
+                                        <li>Working with PostgreSQL and relational database design, JWT authentication/authorization, and JWKS-based token validation.</li>
+                                        <li>Implementing user management, profile management, and account lifecycle workflows (deactivation and reactivation) with RabbitMQ asynchronous messaging.</li>
+                                        <li>Integrating MinIO object storage for profile-picture management, including image validation and image-processing workflows.</li>
+                                        <li>Using Docker, Docker Compose, Docker Desktop, and WSL2 for multi-container development environments, container networking, and persistent volumes.</li>
+                                        <li>Writing automated tests with Jest, testing REST APIs with Postman, using Git/GitHub, and debugging existing applications.</li>
+                                    </ul>
+                                </div>
+                                <div className="cv-entry">
+                                    <div className="cv-entry-head">
+                                        <strong>Software Engineer Intern — Mobios (Pvt) Ltd</strong>
+                                        <span>Sri Lanka | 10 March 2026 – 10 September 2026</span>
+                                    </div>
+                                    <ul>
+                                        <li>Full-stack web application development using React, Next.js, Node.js, and PHP.</li>
+                                        <li>REST API integration and implementation, UI improvements, bug fixing, and application maintenance.</li>
+                                        <li>Database operations using Microsoft SQL Server, MySQL, and MongoDB, including SQL query and stored procedure modifications.</li>
+                                        <li>Working with existing production application codebases.</li>
                                     </ul>
                                 </div>
                                 <div className="cv-entry">
@@ -101,11 +113,29 @@ const CvModal = ({ isOpen, onClose }) => {
                                 <h2>Key Projects</h2>
                                 <div className="cv-entry">
                                     <div className="cv-entry-head">
-                                        <strong>Common Module User &amp; Auth Services</strong>
-                                        <span>Professional Development Project</span>
+                                        <strong>User Management &amp; Authentication Microservices</strong>
+                                        <span>Backend Microservices</span>
                                     </div>
                                     <p>
-                                        Microservice-based user management and authentication system built with NestJS, TypeScript, PostgreSQL, RabbitMQ, JWT, JWKS, Docker, Jest, and OpenAPI. Includes user search (pagination, filtering, sorting, field selection), JWKS verification, token denylist, account lifecycle workflows via RabbitMQ, social OAuth profile completion (Google, Apple, Facebook), MinIO profile picture upload, and automated tests.
+                                        Scalable backend microservices built with NestJS, PostgreSQL, RabbitMQ, JWT, JWKS, Docker, Jest, and OpenAPI for user search, profile management, account lifecycle workflows, secure authentication, inter-service communication, and MinIO object storage integration.
+                                    </p>
+                                </div>
+                                <div className="cv-entry">
+                                    <div className="cv-entry-head">
+                                        <strong>Healthcare Management Platform</strong>
+                                        <span>Full-Stack Development</span>
+                                    </div>
+                                    <p>
+                                        Contributed to frontend and backend development, REST API integrations, Microsoft SQL Server database operations and stored procedures, application maintenance, debugging, and healthcare workflow enhancements using React, Node.js, JWT, and Postman.
+                                    </p>
+                                </div>
+                                <div className="cv-entry">
+                                    <div className="cv-entry-head">
+                                        <strong>Business &amp; E-Commerce Web Applications</strong>
+                                        <span>Full-Stack Web Development</span>
+                                    </div>
+                                    <p>
+                                        Contributed to full-stack application development, responsive user interfaces, API integration, database integration, feature enhancements, debugging, and maintenance using React, Next.js, and Node.js.
                                     </p>
                                 </div>
                                 <div className="cv-entry">
@@ -114,16 +144,7 @@ const CvModal = ({ isOpen, onClose }) => {
                                         <span>In Progress (Personal Project)</span>
                                     </div>
                                     <p>
-                                        Full-stack LMS with separate Next.js/TypeScript frontend (lms-frontend) and Node.js/Express.js/Prisma/MySQL 8 backend (lms-backend) featuring role-based access (Admin, Teacher, Student) and Grade 6–11 Mathematics &amp; A/L SFT learning categories.
-                                    </p>
-                                </div>
-                                <div className="cv-entry">
-                                    <div className="cv-entry-head">
-                                        <strong>Medica Healthcare Platform | BtoB.lk | MasterChef Sri Lanka Official Website</strong>
-                                        <span>Mobios (Pvt) Ltd</span>
-                                    </div>
-                                    <p>
-                                        Contributed to healthcare management workflows (appointments, consultations, prescriptions, investigations, billing, patients) with React, Node.js, MS SQL Server &amp; Stored Procedures, as well as full-stack feature development, UI improvements, API integration, and maintenance.
+                                        Full-stack LMS with separate Next.js/TypeScript frontend and Node.js/Express.js/Prisma/MySQL 8 backend featuring role-based access (Admin, Teacher, Student) and structured course management.
                                     </p>
                                 </div>
                             </section>
@@ -132,12 +153,13 @@ const CvModal = ({ isOpen, onClose }) => {
                             <section className="cv-doc-section">
                                 <h2>Technical Skills</h2>
                                 <div className="cv-skills-grid">
-                                    <div><strong>Languages:</strong> JavaScript, TypeScript, PHP, Java, Python, C#, SQL</div>
-                                    <div><strong>Frontend:</strong> React, Next.js, HTML5, CSS3, Bootstrap</div>
+                                    <div><strong>Frontend:</strong> HTML5, CSS3, JavaScript, React.js, Next.js, Bootstrap</div>
                                     <div><strong>Backend:</strong> Node.js, NestJS, Express.js, PHP, Spring Boot, .NET</div>
+                                    <div><strong>Programming Languages:</strong> JavaScript, PHP, Java, Python, C#, SQL</div>
                                     <div><strong>Databases &amp; Storage:</strong> PostgreSQL, Microsoft SQL Server, MySQL, MongoDB, Oracle Database, Supabase, MinIO</div>
-                                    <div><strong>Architecture:</strong> REST APIs, Microservices, RabbitMQ, JWT, JWKS, OpenAPI</div>
-                                    <div><strong>Testing &amp; Tools:</strong> Postman, Jest, Git, GitHub, Docker, Visual Studio, VS Code, Figma, DBeaver, XAMPP</div>
+                                    <div><strong>Authentication &amp; APIs:</strong> REST APIs, JWT, JWKS, Authentication &amp; Authorization, OpenAPI</div>
+                                    <div><strong>Messaging &amp; Testing:</strong> RabbitMQ, Jest, Postman</div>
+                                    <div><strong>DevOps &amp; Development Tools:</strong> Docker, Docker Compose, Docker Desktop, WSL2, Git, GitHub, VS Code, Visual Studio, DBeaver</div>
                                 </div>
                             </section>
 

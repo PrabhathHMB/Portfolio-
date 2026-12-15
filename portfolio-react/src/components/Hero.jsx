@@ -11,9 +11,9 @@ const Hero = () => {
     const [text] = useTypewriter({
         words: [
             'Trainee Software Engineer | Full-Stack Developer',
-            'Full-Stack Developer | Backend Microservices | API Development',
-            'React, Next.js, Node.js & NestJS Engineer',
-            'PostgreSQL, SQL Server & RabbitMQ Developer'
+            'Backend Microservices & REST API Developer',
+            'React, Next.js, Node.js & NestJS Developer',
+            'PostgreSQL, RabbitMQ & Docker Engineering'
         ],
         loop: true,
         typeSpeed: 55,
@@ -21,13 +21,13 @@ const Hero = () => {
         delaySpeed: 2000,
     });
 
-    const coreTechs = ['React', 'Next.js', 'NestJS', 'Node.js', 'PostgreSQL', 'Docker'];
+    const coreTechs = ['NestJS', 'React', 'Next.js', 'Node.js', 'PostgreSQL', 'RabbitMQ', 'Docker'];
 
     const highlights = [
-        { count: '10 Months', label: 'Industry Experience' },
+        { count: 'Trainee SWE', label: 'Mobios (Pvt) Ltd' },
         { count: 'Full-Stack', label: 'Web Development' },
         { count: 'Backend', label: 'Microservices' },
-        { count: 'REST API', label: 'Development' },
+        { count: 'Docker', label: 'Containerized Dev' },
     ];
 
     return (
@@ -44,7 +44,7 @@ const Hero = () => {
                         {/* Status Badge */}
                         <div className="status-pill">
                             <span className="status-dot"></span>
-                            <span>10 Months Industry Experience</span>
+                            <span>Trainee Software Engineer &bull; Mobios (Pvt) Ltd</span>
                         </div>
 
                         {/* Title & Typewriter */}
@@ -59,7 +59,7 @@ const Hero = () => {
 
                         {/* Bio */}
                         <p className="hero-description">
-                            I am a passionate software engineer with <strong>10 months of industry experience</strong> at <strong>Mobios (Pvt) Ltd</strong>, working on full-stack applications, backend microservices, REST APIs, authentication systems, and database-driven applications. I enjoy developing scalable software solutions, solving real-world engineering problems, and building modern web applications.
+                            I am a <strong>Trainee Software Engineer</strong> and <strong>Full-Stack Developer</strong> at <strong>Mobios (Pvt) Ltd</strong>, with hands-on industry experience building backend microservices, RESTful APIs, authentication systems, and full-stack web applications using NestJS, React, Next.js, Node.js, PostgreSQL, RabbitMQ, and Docker.
                         </p>
 
                         {/* Core Stack Pills */}

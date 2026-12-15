@@ -4,6 +4,22 @@
   position: relative;
 }
 
+.about-narrative-card {
+  max-width: 920px;
+  margin: 0 auto 2rem auto;
+  padding: 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: var(--bg-surface);
+}
+
+.about-narrative-card p {
+  font-size: 0.96rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
 /* Bio Highlights Row */
 .about-bio-card {
   display: grid;
@@ -312,6 +328,29 @@
 .status-pill-small.secondary-pill {
   color: var(--primary);
   background: var(--primary-light);
+}
+
+/* Career Progression Timeline */
+.experience-timeline {
+  position: relative;
+}
+
+.progression-card {
+  border-left: 3px solid var(--primary);
+}
+
+.progression-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary);
+  background: var(--primary-light);
+  padding: 0.28rem 0.8rem;
+  border-radius: var(--radius-full);
+  margin-bottom: 0.9rem;
+  border: 1px solid rgba(99, 102, 241, 0.25);
 }
 
 /* Responsive */

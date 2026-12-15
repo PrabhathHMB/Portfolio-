@@ -2,14 +2,15 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
     FiGithub, FiChevronLeft, FiChevronRight, FiCheck,
-    FiBriefcase, FiServer, FiBookOpen, FiLayers, FiX, FiClock, FiInfo
+    FiBookOpen, FiLayers, FiX, FiClock, FiInfo, FiPlay, FiExternalLink
 } from 'react-icons/fi';
 import '../styles/project.css';
 
 const Projects = () => {
     const [selectedCategory, setSelectedCategory] = useState('all');
-    const [currentImageIndex, setCurrentImageIndex] = useState(0);
+    const [slideIndices, setSlideIndices] = useState({});
     const [selectedProject, setSelectedProject] = useState(null);
+    const [videoModalProject, setVideoModalProject] = useState(null);
 
     const carRentalImages = [
         '/assets/car_rental/login.png',
@@ -19,123 +20,33 @@ const Projects = () => {
         '/assets/car_rental/summary.png'
     ];
 
-    useEffect(() => {
-        const interval = setInterval(() => {
-            setCurrentImageIndex((prev) => (prev + 1) % carRentalImages.length);
-        }, 3500);
-        return () => clearInterval(interval);
-    }, [carRentalImages.length]);
-
-    const nextSlide = (e) => {
-        e.stopPropagation();
-        setCurrentImageIndex((prev) => (prev + 1) % carRentalImages.length);
-    };
-
-    const prevSlide = (e) => {
-        e.stopPropagation();
-        setCurrentImageIndex((prev) => (prev - 1 + carRentalImages.length) % carRentalImages.length);
-    };
-
-    const featuredProjects = [
-        {
-            id: 'common-module-auth',
-            title: 'Common Module User & Auth Services',
-            badge: 'Backend Microservices',
-            highlightLabel: 'Key Backend Engineering Experience',
-            statusType: 'professional',
-            icon: <FiServer size={32} />,
-            tags: ['NestJS', 'TypeScript', 'PostgreSQL', 'RabbitMQ', 'JWT', 'JWKS', 'Docker', 'Jest', 'OpenAPI'],
-            description: 'Developing microservice-based user management and authentication services.',
-            architecture: 'Microservice architecture with NestJS, PostgreSQL migrations, RabbitMQ distributed lifecycle messaging, MinIO object storage, and OpenAPI.',
-            features: [
-                'User management REST APIs & advanced user search (pagination, filtering, sorting, field selection)',
-                'JWT authentication/authorization, JWKS-based token verification, and token denylist/logout',
-                'Account deactivation, reactivation, and deletion with distributed RabbitMQ workflows',
-                'Profile completion API for social OAuth (Google, Apple, Facebook) & secure profile-picture upload via MinIO',
-                'PostgreSQL database migrations and automated unit and integration testing'
-            ],
-            allDetails: [
-                'User management REST APIs.',
-                'Advanced user search with pagination, filtering, sorting, and field selection.',
-                'JWT authentication and authorization.',
-                'JWKS-based token verification.',
-                'Token denylist and logout functionality.',
-                'Account deactivation, reactivation, and deletion.',
-                'Distributed account lifecycle workflows using RabbitMQ.',
-                'Profile completion API for social OAuth registrations.',
-                'Google, Apple, and Facebook social authentication integration.',
-                'Secure profile-picture upload using MinIO.',
-                'PostgreSQL database migrations.',
-                'Automated unit and integration testing.'
-            ]
-        },
-        {
-            id: 'medica-healthcare',
-            title: 'Medica Healthcare Platform',
-            badge: 'Professional Full-Stack Development',
-            statusType: 'professional',
-            icon: <FiBriefcase size={32} />,
-            tags: ['React', 'Node.js', 'REST APIs', 'Microsoft SQL Server', 'Stored Procedures', 'JWT', 'Postman'],
-            description: 'Contributing to a healthcare management platform.',
-            features: [
-                'Appointment, consultation, prescription, investigation, billing, and patient management workflows',
-                'API integration and frontend UI enhancements',
-                'Database and stored procedure changes in Microsoft SQL Server',
-                'Bug fixing and production maintenance'
-            ],
-            allDetails: [
-                'Appointment management.',
-                'Consultation workflows.',
-                'Prescription management.',
-                'Investigation workflows.',
-                'Billing functionality.',
-                'Patient management.',
-                'API integration.',
-                'Frontend UI enhancements.',
-                'Database and stored procedure changes.',
-                'Bug fixing and production maintenance.'
-            ]
-        },
-        {
-            id: 'btob-lk',
-            title: 'BtoB.lk',
-            badge: 'Full-Stack Web Development',
-            statusType: 'professional',
-            icon: <FiLayers size={32} />,
-            tags: ['Full-Stack Web Development', 'APIs', 'UI Development'],
-            description: 'Contributing to feature development, frontend improvements, API integration, debugging, and ongoing application maintenance.',
-            features: [
-                'Feature development and frontend improvements',
-                'API integration and UI development',
-                'Debugging and ongoing application maintenance'
-            ],
-            allDetails: [
-                'Feature development.',
-                'Frontend improvements and UI development.',
-                'API integration.',
-                'Debugging and ongoing application maintenance.'
-            ]
-        },
-        {
-            id: 'masterchef-sl',
-            title: 'MasterChef Sri Lanka Official Website',
-            badge: 'Web Development',
-            statusType: 'professional',
-            icon: <FiLayers size={32} />,
-            tags: ['React', 'Web Development'],
-            description: 'Contributing to frontend development, interface improvements, feature updates, debugging, and website maintenance.',
-            features: [
-                'Frontend development using React',
-                'Interface improvements and feature updates',
-                'Debugging and ongoing website maintenance'
-            ],
-            allDetails: [
-                'Frontend development using React.',
-                'Interface improvements and feature updates.',
-                'Debugging and website maintenance.'
-            ]
-        }
+    const studentManagementImages = [
+        '/projects/student-management/screenshots/dashboard.png',
+        '/projects/student-management/screenshots/students.png',
+        '/projects/student-management/screenshots/classes.png',
+        '/projects/student-management/screenshots/fees.png',
+        '/projects/student-management/screenshots/attendance.png',
+        '/projects/student-management/screenshots/notifications.png',
+        '/projects/student-management/screenshots/login.png'
     ];
+
+    const getSlideIndex = (projectId, length) => (slideIndices[projectId] || 0) % length;
+
+    const nextSlide = (e, projectId, length) => {
+        e.stopPropagation();
+        setSlideIndices((prev) => ({
+            ...prev,
+            [projectId]: ((prev[projectId] || 0) + 1) % length
+        }));
+    };
+
+    const prevSlide = (e, projectId, length) => {
+        e.stopPropagation();
+        setSlideIndices((prev) => ({
+            ...prev,
+            [projectId]: ((prev[projectId] || 0) - 1 + length) % length
+        }));
+    };
 
     const lmsProject = {
         id: 'lms-platform',
@@ -186,13 +97,16 @@ const Projects = () => {
             title: 'Student Management System',
             category: 'fullstack',
             type: 'Full-Stack Web App',
-            mediaType: 'placeholder',
-            tags: ['React', 'Redux Toolkit', 'Node.js', 'Express', 'MongoDB'],
-            description: 'A full-stack MERN application featuring student record management, fee tracking, attendance monitoring, and visual analytics dashboards.',
+            mediaType: 'slideshow',
+            images: studentManagementImages,
+            videoUrl: '/projects/student-management/demo.mp4',
+            posterUrl: '/projects/student-management/screenshots/dashboard.png',
+            tags: ['React', 'Material UI', 'Redux Toolkit', 'Recharts', 'Node.js', 'Express', 'MongoDB'],
+            description: 'A full-stack tuition management application featuring student directory management, class rosters, monthly fee tracking, attendance monitoring, notifications, and Recharts analytics dashboards.',
             features: [
-                'Student record management & enrollment tracking',
-                'Fee tracking and attendance monitoring',
-                'Visual analytics dashboards powered by Redux Toolkit'
+                'Student directory with search, filtering, and Excel export',
+                'Monthly fee tracking, payment status toggles, and attendance marking',
+                'Interactive Recharts analytics dashboards powered by Redux Toolkit'
             ]
         },
         {
@@ -217,6 +131,7 @@ const Projects = () => {
             category: 'desktop',
             type: 'Desktop Enterprise Software',
             mediaType: 'slideshow',
+            images: carRentalImages,
             tags: ['C#', '.NET', 'SQL Server'],
             description: 'Developed a car rental management application with SQL Server database management, automated calculations, reporting, and data visualization.',
             features: [
@@ -274,85 +189,6 @@ const Projects = () => {
     return (
         <section id="projects" className="projects-section">
             <div className="section-container">
-                {/* Featured Professional & Flagship Projects Header */}
-                <div className="section-header">
-                    <span className="section-tag">Industry &amp; Flagship Work</span>
-                    <h2 className="section-title">
-                        Featured <span className="gradient-text">Projects</span>
-                    </h2>
-                    <p className="section-subtitle">
-                        Production systems, backend microservices, and my active Learning Management System (LMS) engineering work.
-                    </p>
-                </div>
-
-                {/* Featured Projects Grid */}
-                <div className="featured-projects-grid">
-                    {featuredProjects.map((project) => (
-                        <motion.article
-                            key={project.id}
-                            className={`featured-project-card glass-card ${project.statusType === 'in-progress' ? 'lms-highlight-card' : ''} ${project.id === 'common-module-auth' ? 'backend-highlight-card' : ''}`}
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, margin: '-40px' }}
-                            transition={{ duration: 0.4 }}
-                        >
-                            <div className="featured-card-top">
-                                <div className="featured-icon-box">
-                                    {project.icon}
-                                </div>
-                                <div className="featured-badges">
-                                    <span className={`project-status-badge ${project.statusType === 'in-progress' ? 'badge-in-progress' : 'badge-professional'}`}>
-                                        {project.statusType === 'in-progress' && <FiClock size={12} />}
-                                        <span>{project.badge}</span>
-                                    </span>
-                                    {project.highlightLabel && (
-                                        <span className="project-highlight-pill">
-                                            {project.highlightLabel}
-                                        </span>
-                                    )}
-                                </div>
-                            </div>
-
-                            <h3 className="project-title">{project.title}</h3>
-                            <p className="project-desc">{project.description}</p>
-
-                            {project.architecture && (
-                                <p className="project-arch-note">
-                                    <strong>Architecture:</strong> {project.architecture}
-                                </p>
-                            )}
-
-                            <div className="project-features-list">
-                                {project.features.map((feat, fIdx) => (
-                                    <div key={fIdx} className="feature-item">
-                                        <FiCheck className="feature-check" />
-                                        <span>{feat}</span>
-                                    </div>
-                                ))}
-                            </div>
-
-                            <div className="project-tech-tags">
-                                {project.tags.map((tag, tIdx) => (
-                                    <span key={tIdx} className="tech-badge">
-                                        {tag}
-                                    </span>
-                                ))}
-                            </div>
-
-                            <div className="project-card-footer">
-                                <button
-                                    type="button"
-                                    className="btn btn-secondary project-action-btn"
-                                    onClick={() => setSelectedProject(project)}
-                                >
-                                    <FiInfo />
-                                    <span>View Project Details</span>
-                                </button>
-                            </div>
-                        </motion.article>
-                    ))}
-                </div>
-
                 {/* Personal Projects Subsection */}
                 <div className="personal-projects-header">
                     <span className="section-tag">Personal Engineering Work</span>
@@ -456,7 +292,7 @@ const Projects = () => {
                                         <div className="video-wrapper">
                                             <video
                                                 controls
-                                                preload="metadata"
+                                                preload="none"
                                                 className="project-video-player"
                                             >
                                                 <source src={project.mediaSrc} type="video/mp4" />
@@ -464,18 +300,18 @@ const Projects = () => {
                                                 Your browser does not support the video tag.
                                             </video>
                                         </div>
-                                    ) : project.mediaType === 'slideshow' ? (
+                                    ) : project.mediaType === 'slideshow' && project.images?.length > 0 ? (
                                         <div className="slideshow-wrapper">
                                             <img
-                                                src={carRentalImages[currentImageIndex]}
-                                                alt={`TravelPro Car Rental screen ${currentImageIndex + 1}`}
+                                                src={project.images[getSlideIndex(project.id, project.images.length)]}
+                                                alt={`${project.title} screen ${getSlideIndex(project.id, project.images.length) + 1}`}
                                                 className="slideshow-image"
                                                 loading="lazy"
                                             />
                                             <div className="slideshow-controls">
                                                 <button
                                                     type="button"
-                                                    onClick={prevSlide}
+                                                    onClick={(e) => prevSlide(e, project.id, project.images.length)}
                                                     className="slide-btn prev"
                                                     aria-label="Previous Slide"
                                                 >
@@ -483,7 +319,7 @@ const Projects = () => {
                                                 </button>
                                                 <button
                                                     type="button"
-                                                    onClick={nextSlide}
+                                                    onClick={(e) => nextSlide(e, project.id, project.images.length)}
                                                     className="slide-btn next"
                                                     aria-label="Next Slide"
                                                 >
@@ -491,11 +327,11 @@ const Projects = () => {
                                                 </button>
                                             </div>
                                             <div className="slideshow-indicators">
-                                                {carRentalImages.map((_, idx) => (
+                                                {project.images.map((_, idx) => (
                                                     <span
                                                         key={idx}
-                                                        className={`indicator-dot ${currentImageIndex === idx ? 'active' : ''}`}
-                                                        onClick={() => setCurrentImageIndex(idx)}
+                                                        className={`indicator-dot ${getSlideIndex(project.id, project.images.length) === idx ? 'active' : ''}`}
+                                                        onClick={() => setSlideIndices((prev) => ({ ...prev, [project.id]: idx }))}
                                                     />
                                                 ))}
                                             </div>
@@ -532,17 +368,40 @@ const Projects = () => {
                                         ))}
                                     </div>
 
-                                    {project.githubUrl && (
+                                    {(project.videoUrl || project.liveDemoUrl || project.githubUrl) && (
                                         <div className="project-card-footer">
-                                            <a
-                                                href={project.githubUrl}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="btn btn-secondary project-action-btn"
-                                            >
-                                                <FiGithub />
-                                                <span>Source Code</span>
-                                            </a>
+                                            {project.videoUrl && (
+                                                <button
+                                                    type="button"
+                                                    className="btn btn-primary project-action-btn"
+                                                    onClick={() => setVideoModalProject(project)}
+                                                >
+                                                    <FiPlay />
+                                                    <span>Watch Video</span>
+                                                </button>
+                                            )}
+                                            {project.liveDemoUrl && (
+                                                <a
+                                                    href={project.liveDemoUrl}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="btn btn-secondary project-action-btn"
+                                                >
+                                                    <FiExternalLink />
+                                                    <span>View Demo</span>
+                                                </a>
+                                            )}
+                                            {project.githubUrl && (
+                                                <a
+                                                    href={project.githubUrl}
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="btn btn-secondary project-action-btn"
+                                                >
+                                                    <FiGithub />
+                                                    <span>Source Code</span>
+                                                </a>
+                                            )}
                                         </div>
                                     )}
                                 </div>
@@ -626,6 +485,56 @@ const Projects = () => {
                                     >
                                         Close
                                     </button>
+                                </div>
+                            </div>
+                        </motion.div>
+                    </div>
+                )}
+            </AnimatePresence>
+
+            {/* Video Demo Modal */}
+            <AnimatePresence>
+                {videoModalProject && (
+                    <div className="modal-backdrop" onClick={() => setVideoModalProject(null)}>
+                        <motion.div
+                            className="article-modal glass-card project-video-modal"
+                            initial={{ opacity: 0, scale: 0.94, y: 20 }}
+                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                            exit={{ opacity: 0, scale: 0.94, y: 20 }}
+                            onClick={(e) => e.stopPropagation()}
+                            role="dialog"
+                            aria-modal="true"
+                            aria-labelledby="video-modal-title"
+                        >
+                            <button
+                                type="button"
+                                className="modal-close-btn"
+                                onClick={() => setVideoModalProject(null)}
+                                aria-label="Close video demo"
+                            >
+                                <FiX size={20} />
+                            </button>
+
+                            <div className="modal-content-body">
+                                <h2 id="video-modal-title" className="modal-article-title" style={{ marginBottom: '0.4rem' }}>
+                                    {videoModalProject.title} — Demo Walkthrough
+                                </h2>
+                                <p className="modal-intro-text" style={{ marginBottom: '1rem' }}>
+                                    {videoModalProject.description}
+                                </p>
+
+                                <div className="video-modal-player-wrap">
+                                    <video
+                                        key={videoModalProject.videoUrl}
+                                        controls
+                                        autoPlay
+                                        playsInline
+                                        poster={videoModalProject.posterUrl}
+                                        className="video-modal-player"
+                                    >
+                                        <source src={videoModalProject.videoUrl} type="video/mp4" />
+                                        Your browser does not support MP4 video playback.
+                                    </video>
                                 </div>
                             </div>
                         </motion.div>

@@ -23,7 +23,7 @@ const Footer = () => {
                             </span>
                         </a>
                         <p className="footer-bio-text">
-                            Trainee Software Engineer at Mobios (Pvt) Ltd with 10 months of industry experience, pursuing B.Sc. (University of Kelaniya) &amp; BIT (UCSC). Building scalable full-stack applications and backend microservices.
+                            Trainee Software Engineer &amp; Full-Stack Developer at Mobios (Pvt) Ltd, pursuing B.Sc. (University of Kelaniya) &amp; BIT (UCSC). Building scalable backend microservices and modern web applications.
                         </p>
                         <div className="footer-social-icons">
                             <a
